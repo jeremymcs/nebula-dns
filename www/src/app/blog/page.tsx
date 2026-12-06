@@ -8,6 +8,9 @@ import { MarketingPageShell, MarketingCard } from '@/components/marketing/Market
 import { MarketingPageHero, MarketingSerifAccent } from '@/components/marketing/MarketingPageHero'
 import { MarketingCtaBand } from '@/components/marketing/MarketingCtaBand'
 import { BlogPostGrid } from '@/components/marketing/BlogPostGrid'
+import { metaFor } from '@/lib/seo'
+
+export const metadata = metaFor('/blog')
 
 interface BlogPost {
   slug: string

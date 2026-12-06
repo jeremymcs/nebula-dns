@@ -1,18 +1,14 @@
 // Flux Shield - Features Page
 // Copyright (c) 2026 Jeremy McSpadden <jeremy@fluxlabs.net>
 
-import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { MarketingPageShell } from '@/components/marketing/MarketingPageShell'
 import { MarketingPageHero, MarketingSerifAccent } from '@/components/marketing/MarketingPageHero'
 import { MarketingCtaBand } from '@/components/marketing/MarketingCtaBand'
+import { metaFor } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'What’s included',
-  description:
-    'Threat protection, content filtering, query logs, live stream, reports, playbooks, a roaming agent and a full MSP console, all at the DNS layer.',
-}
+export const metadata = metaFor('/features')
 
 type FeatureGroup = {
   id: string

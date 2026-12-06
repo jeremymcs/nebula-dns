@@ -4,6 +4,9 @@
 import Link from 'next/link'
 import { LegalDocumentLayout } from '@/components/marketing/LegalDocumentLayout'
 import { MarketingSerifAccent } from '@/components/marketing/MarketingPageHero'
+import { metaFor } from '@/lib/seo'
+
+export const metadata = metaFor('/terms')
 
 export default function TermsPage() {
   return (

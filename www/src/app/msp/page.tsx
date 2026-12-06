@@ -1,17 +1,13 @@
 // Flux Shield - MSP Page
 // Copyright (c) 2026 Jeremy McSpadden <jeremy@fluxlabs.net>
 
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { MarketingPageShell } from '@/components/marketing/MarketingPageShell'
 import { MarketingPageHero, MarketingSerifAccent } from '@/components/marketing/MarketingPageHero'
 import { MarketingCtaBand } from '@/components/marketing/MarketingCtaBand'
+import { metaFor } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'For MSPs',
-  description:
-    'Run DNS filtering for every client from one console. Client workspaces, policy templates, cross-client reporting, white label and an RMM-ready agent.',
-}
+export const metadata = metaFor('/msp')
 
 const capabilities = [
   {

@@ -15,6 +15,7 @@ const {
   buildLegacyMarketingHostRedirects,
   resolveAppOrigin,
 } = require('./lib/legacy-app-redirects.js')
+const { buildRetiredDocsRedirects } = require('./lib/page-seo.js')
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -29,6 +30,7 @@ const nextConfig = {
     const appOrigin = resolveAppOrigin()
     return [
       ...buildLegacyMarketingHostRedirects(),
+      ...buildRetiredDocsRedirects(),
       ...buildWwwLegacyAppRedirects(appOrigin),
     ]
   },

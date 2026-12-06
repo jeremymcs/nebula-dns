@@ -12,6 +12,7 @@ import { MarketingCtaBand } from '@/components/marketing/MarketingCtaBand'
 const guides = [
   {
     title: 'Getting Started',
+    href: '/blog/getting-started',
     description: 'Learn the basics of Flux Shield and set up your first DNS filter in minutes.',
     time: '5 min',
     difficulty: 'Beginner' as const,
@@ -23,6 +24,7 @@ const guides = [
   },
   {
     title: 'Setting Up DNS Filtering',
+    href: '/blog/getting-started',
     description: 'Configure your network to route DNS queries through Flux Shield for comprehensive protection.',
     time: '10 min',
     difficulty: 'Beginner' as const,
@@ -34,6 +36,7 @@ const guides = [
   },
   {
     title: 'Creating Custom Policies',
+    href: '/blog/content-filtering',
     description: 'Build advanced filtering policies tailored to your organization\'s security requirements.',
     time: '15 min',
     difficulty: 'Intermediate' as const,
@@ -45,6 +48,7 @@ const guides = [
   },
   {
     title: 'Managing Multiple Locations',
+    href: '/features',
     description: 'Set up location-based policies for offices, branches, and remote sites with granular control.',
     time: '20 min',
     difficulty: 'Intermediate' as const,
@@ -57,6 +61,7 @@ const guides = [
   },
   {
     title: 'API Integration Guide',
+    href: '/docs/api',
     description: 'Integrate Flux Shield into your existing infrastructure using our comprehensive REST API.',
     time: '30 min',
     difficulty: 'Advanced' as const,
@@ -68,6 +73,7 @@ const guides = [
   },
   {
     title: 'Deploying Roaming Agents',
+    href: '/features',
     description: 'Protect remote workers with our lightweight DNS agent for laptops and mobile devices.',
     time: '25 min',
     difficulty: 'Advanced' as const,
@@ -143,7 +149,7 @@ export default function GuidesPage() {
             {filteredGuides.map((guide, index) => (
               <Link
                 key={index}
-                href="/docs/guides"
+                href={guide.href}
                 className="group fs-card rounded-[14px] p-6 hover:border-primary-500/50 hover:bg-space-900/80 transition-all"
               >
                 {/* Icon */}

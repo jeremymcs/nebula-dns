@@ -5,6 +5,10 @@ import Link from 'next/link'
 import { MarketingPageShell, MarketingCard } from '@/components/marketing/MarketingPageShell'
 import { MarketingPageHero, MarketingSerifAccent } from '@/components/marketing/MarketingPageHero'
 import { MarketingCtaBand } from '@/components/marketing/MarketingCtaBand'
+import { metaFor } from '@/lib/seo'
+import { SUPPORT_EMAIL } from '@/lib/contact-emails'
+
+export const metadata = metaFor('/docs')
 
 export default function DocsPage() {
   const mainCategories = [
@@ -53,14 +57,14 @@ export default function DocsPage() {
   ]
 
   const quickLinks = [
-    { title: 'Setup DNS Resolvers', href: '/docs/guides/setup-dns', icon: '🔧' },
-    { title: 'Create Your First Policy', href: '/docs/guides/policies', icon: '🛡' },
-    { title: 'Configure Block Pages', href: '/docs/guides/block-pages', icon: '🚫' },
-    { title: 'View Reports & Analytics', href: '/docs/guides/reports', icon: '📊' },
-    { title: 'Install Client Agents', href: '/docs/guides/agents', icon: '💻' },
-    { title: 'SSO Integration', href: '/docs/guides/sso', icon: '🔐' },
-    { title: 'API Authentication', href: '/docs/api#authentication', icon: '🔑' },
-    { title: 'Webhook Setup', href: '/docs/api#webhooks', icon: '🔗' },
+    { title: 'Get started in 5 minutes', href: '/blog/getting-started', icon: '🔧' },
+    { title: 'Set up content filtering', href: '/blog/content-filtering', icon: '🛡' },
+    { title: 'Setup guides', href: '/docs/guides', icon: '📘' },
+    { title: 'What’s included', href: '/features', icon: '📊' },
+    { title: 'Why DNS security matters', href: '/blog/why-dns-security', icon: '💡' },
+    { title: 'Plans and pricing', href: '/pricing', icon: '💳' },
+    { title: 'API authentication', href: '/docs/api#authentication', icon: '🔑' },
+    { title: 'API endpoints', href: '/docs/api#endpoints', icon: '🔗' },
   ]
 
   const popularTopics = [
@@ -72,9 +76,9 @@ export default function DocsPage() {
         </svg>
       ),
       links: [
-        { title: 'Threat Intelligence Feeds', href: '/docs/security/threat-feeds' },
-        { title: 'Custom Block Lists', href: '/docs/security/block-lists' },
-        { title: 'Allow Lists & Exceptions', href: '/docs/security/allow-lists' },
+        { title: 'How we protect your data', href: '/security' },
+        { title: 'Blocking and allowing websites', href: '/blog/content-filtering' },
+        { title: 'Service status', href: '/status' },
       ],
     },
     {
@@ -85,9 +89,9 @@ export default function DocsPage() {
         </svg>
       ),
       links: [
-        { title: 'DNS-over-HTTPS (DoH)', href: '/docs/advanced/doh' },
-        { title: 'DNS-over-TLS (DoT)', href: '/docs/advanced/dot' },
-        { title: 'SIEM Integration', href: '/docs/advanced/siem' },
+        { title: 'API reference', href: '/docs/api' },
+        { title: 'For larger organizations', href: '/enterprise' },
+        { title: 'For MSPs', href: '/msp' },
       ],
     },
     {
@@ -98,9 +102,9 @@ export default function DocsPage() {
         </svg>
       ),
       links: [
-        { title: 'Multi-Factor Authentication', href: '/docs/account/mfa' },
-        { title: 'Team Management', href: '/docs/account/teams' },
-        { title: 'Billing & Subscriptions', href: '/docs/account/billing' },
+        { title: 'Plans and pricing', href: '/pricing' },
+        { title: 'Service level agreement', href: '/sla' },
+        { title: 'Privacy policy', href: '/privacy' },
       ],
     },
   ]
@@ -242,10 +246,10 @@ export default function DocsPage() {
               ))}
             </ul>
             <Link
-              href="/blog/releases"
+              href="/blog"
               className="mt-8 inline-flex items-center gap-1 text-brand hover:text-brand font-medium text-sm transition-colors"
             >
-              View all releases
+              Read the blog
               <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
               </svg>
@@ -298,8 +302,8 @@ export default function DocsPage() {
             Can&apos;t Find What You&apos;re Looking For?
           </h2>
           <p className="text-[var(--fs-txt)] mb-8 max-w-xl mx-auto">
-            Our support team is here to help. Reach out with your questions or browse the
-            community forum for answers from other users.
+            Our support team is here to help. Send us your question, or email the help desk
+            and a technician will take a look.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
@@ -308,12 +312,12 @@ export default function DocsPage() {
             >
               Contact Support
             </Link>
-            <Link
-              href="/community"
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
               className="fs-btn rounded-[10px] px-6 py-3 transition-all inline-flex items-center gap-2 justify-center"
             >
-              Visit Community Forum
-            </Link>
+              Email the help desk
+            </a>
           </div>
         </div>
       </div>

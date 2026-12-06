@@ -1,17 +1,13 @@
 // Flux Shield Marketing Website - Pricing Page
 // Copyright (c) 2026 Jeremy McSpadden <jeremy@fluxlabs.net>
 
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { MarketingPageShell } from '@/components/marketing/MarketingPageShell'
 import { MarketingPageHero } from '@/components/marketing/MarketingPageHero'
 import { MarketingCtaBand } from '@/components/marketing/MarketingCtaBand'
+import { metaFor } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Pricing',
-  description:
-    'Flux Shield is a managed service from Flux Labs. Setup, monitoring and monthly reports are included in every option.',
-}
+export const metadata = metaFor('/pricing')
 
 const options = [
   {

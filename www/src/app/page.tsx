@@ -6,6 +6,9 @@ import Link from 'next/link'
 import { MarketingCtaBand } from '@/components/marketing/MarketingCtaBand'
 import { APP_URL } from '@/lib/config'
 import { FLUX_LABS_URL } from '@/lib/branding'
+import { metaFor } from '@/lib/seo'
+
+export const metadata = metaFor('/')
 
 const evening = [
   {

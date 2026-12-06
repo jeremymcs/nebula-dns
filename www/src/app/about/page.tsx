@@ -1,17 +1,13 @@
 // Flux Shield - About Page
 // Copyright (c) 2026 Jeremy McSpadden <jeremy@fluxlabs.net>
 
-import type { Metadata } from 'next'
 import { MarketingPageShell } from '@/components/marketing/MarketingPageShell'
 import { MarketingPageHero, MarketingSerifAccent } from '@/components/marketing/MarketingPageHero'
 import { MarketingCtaBand } from '@/components/marketing/MarketingCtaBand'
 import { FLUX_LABS_URL } from '@/lib/branding'
+import { metaFor } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'About Flux Labs',
-  description:
-    'Flux Shield is built and run by Flux Labs, a managed service provider in Panama City, Florida.',
-}
+export const metadata = metaFor('/about')
 
 const beliefs = [
   {
