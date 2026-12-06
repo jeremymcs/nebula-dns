@@ -5,6 +5,9 @@ import Link from 'next/link'
 import { MarketingPageShell, MarketingCard } from '@/components/marketing/MarketingPageShell'
 import { MarketingPageHero, MarketingSerifAccent } from '@/components/marketing/MarketingPageHero'
 import { MarketingCtaBand } from '@/components/marketing/MarketingCtaBand'
+import { metaFor } from '@/lib/seo'
+
+export const metadata = metaFor('/docs/api')
 
 function MethodBadge({ method }: { method: string }) {
   const styles: Record<string, string> = {
@@ -210,7 +213,7 @@ export default function ApiReferencePage() {
         </div>
 
         {/* Authentication Block */}
-        <div className="bg-canvas backdrop-blur-sm border border-primary-500/30 rounded-2xl p-8">
+        <div id="authentication" className="scroll-mt-28 bg-canvas backdrop-blur-sm border border-primary-500/30 rounded-2xl p-8">
           <div className="flex items-start gap-5">
             <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary-600 to-primary-500 flex items-center justify-center text-white flex-shrink-0">
               <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -247,7 +250,7 @@ export default function ApiReferencePage() {
       </div>
 
       {/* Endpoint Groups */}
-      <div className="border-t border-line py-16">
+      <div id="endpoints" className="scroll-mt-28 border-t border-line py-16">
         <div className="section-container">
           <div className="text-center mb-12">
             <p className="fs-eyebrow mb-3">ENDPOINTS</p>
@@ -296,7 +299,7 @@ export default function ApiReferencePage() {
       </div>
 
       {/* Example Request + Response */}
-      <div className="section-container py-16">
+      <div id="examples" className="scroll-mt-28 section-container py-16">
         <div className="text-center mb-12">
           <p className="fs-eyebrow mb-3">EXAMPLES</p>
           <h2 className="text-3xl font-bold text-ink mb-3">Example Request</h2>
@@ -406,28 +409,28 @@ export default function ApiReferencePage() {
               <ul className="space-y-4">
                 {[
                   {
-                    href: 'https://api.shield.fluxlabs.net/docs',
-                    external: true,
-                    label: 'Interactive Swagger UI',
-                    description: 'Try endpoints directly in the browser',
+                    href: '#authentication',
+                    external: false,
+                    label: 'Authentication',
+                    description: 'How to sign every request with your API token',
                   },
                   {
-                    href: '/docs/guides/api-quickstart',
+                    href: '#endpoints',
                     external: false,
-                    label: 'API Quick Start Guide',
-                    description: 'Get your first API call working in minutes',
+                    label: 'Endpoints',
+                    description: 'Policies, locations, lists, reports and more',
                   },
                   {
-                    href: '/docs/examples',
+                    href: '#examples',
                     external: false,
-                    label: 'Code Examples & SDKs',
-                    description: 'Ready-to-use code snippets in multiple languages',
+                    label: 'Example request',
+                    description: 'A full request and response to copy from',
                   },
                   {
-                    href: '/docs/webhooks',
+                    href: '/contact',
                     external: false,
-                    label: 'Webhooks Documentation',
-                    description: 'React to events in real time with webhooks',
+                    label: 'Ask about API access',
+                    description: 'Talk to Flux Labs about using the API',
                   },
                 ].map((resource, i) => (
                   <li key={i}>
@@ -483,15 +486,10 @@ export default function ApiReferencePage() {
                 Generate API Token
               </Link>
               <Link
-                href="https://api.shield.fluxlabs.net/docs"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/contact"
                 className="fs-btn rounded-[10px] px-6 py-3 transition-all inline-flex items-center gap-2 justify-center"
               >
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
-                </svg>
-                Try in Swagger
+                Talk to Flux Labs
               </Link>
             </div>
           </div>

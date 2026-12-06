@@ -1,17 +1,13 @@
 // Flux Shield - Enterprise Offering Page
 // Copyright (c) 2026 Jeremy McSpadden <jeremy@fluxlabs.net>
 
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { MarketingPageShell } from '@/components/marketing/MarketingPageShell'
 import { MarketingPageHero, MarketingSerifAccent } from '@/components/marketing/MarketingPageHero'
 import { MarketingCtaBand } from '@/components/marketing/MarketingCtaBand'
+import { metaFor } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Enterprise',
-  description:
-    'Flux Shield for larger organizations: SSO, role-based access, audit logs, SIEM streaming, an API, custom terms and hands-on rollout help.',
-}
+export const metadata = metaFor('/enterprise')
 
 const controls = [
   {

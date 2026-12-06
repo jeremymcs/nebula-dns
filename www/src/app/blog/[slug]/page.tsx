@@ -10,12 +10,14 @@ import { MarketingPageShell, MarketingCard } from '@/components/marketing/Market
 import { MarketingPageHero, MarketingSerifAccent } from '@/components/marketing/MarketingPageHero'
 import { MarketingCtaBand } from '@/components/marketing/MarketingCtaBand'
 import { SITE_URL } from '@/lib/config'
+import { metaFor } from '@/lib/seo'
 
 interface BlogPostFrontmatter {
   title: string
   date: string
   author: string
   excerpt: string
+  description?: string
   category: string
   readTime?: string
 }
@@ -111,6 +113,14 @@ export async function generateStaticParams() {
   return filenames.map(filename => ({
     slug: filename.replace('.mdx', '')
   }))
+}
+
+export async function generateMetadata({ params }: PageProps) {
+  const { slug } = await params
+  const post = getBlogPost(slug)
+  if (!post) return {}
+  const { title, description, excerpt } = post.frontmatter
+  return metaFor(`/blog/${slug}`, { title, description: description ?? excerpt })
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
