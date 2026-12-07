@@ -32,6 +32,9 @@ const nextConfig = {
       ...buildLegacyMarketingHostRedirects(),
       ...buildRetiredDocsRedirects(),
       ...buildWwwLegacyAppRedirects(appOrigin),
+      // No live status page or SLA yet: send visitors to a person until those exist.
+      { source: '/status', destination: '/contact', permanent: false },
+      { source: '/sla', destination: '/contact', permanent: false },
     ]
   },
 };

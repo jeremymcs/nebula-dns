@@ -99,7 +99,6 @@ const footerColumns = [
       { href: '/pricing', label: 'Pricing' },
       { href: '/enterprise', label: 'Larger organizations' },
       { href: '/msp', label: 'For other MSPs' },
-      { href: '/status', label: 'Status' },
     ],
   },
   {
@@ -126,7 +125,6 @@ const footerColumns = [
       { href: '/privacy', label: 'Privacy' },
       { href: '/terms', label: 'Terms' },
       { href: '/gdpr', label: 'GDPR' },
-      { href: '/sla', label: 'SLA' },
     ],
   },
 ] as const

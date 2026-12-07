@@ -71,11 +71,8 @@ export default function MspPage() {
         }
         lede="Flux Shield was built by Flux Labs, a managed service provider, for the way MSPs work. Onboard a client in minutes, roll out a standard policy, and see every client's threats in one place."
       >
-        <Link href="/signup" className="fs-btn fs-btn-primary fs-btn-lg no-underline">
-          Start free trial <span className="opacity-70">→</span>
-        </Link>
-        <Link href="/contact" className="fs-btn fs-btn-lg no-underline">
-          Talk to us
+        <Link href="/contact" className="fs-btn fs-btn-primary fs-btn-lg no-underline">
+          Talk to Flux Labs <span className="opacity-70">→</span>
         </Link>
       </MarketingPageHero>
 

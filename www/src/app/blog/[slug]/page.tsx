@@ -213,8 +213,8 @@ export default async function BlogPostPage({ params }: PageProps) {
           description="Browse guides, product updates, and DNS security best practices."
           primaryHref="/blog"
           primaryLabel="View all posts"
-          secondaryHref="/signup"
-          secondaryLabel="Start free trial"
+          secondaryHref="/contact"
+          secondaryLabel="Talk to Flux Labs"
           finePrint=""
         />
       </div>
