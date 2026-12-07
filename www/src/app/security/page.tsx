@@ -64,7 +64,7 @@ const securityFeatures = [
   },
   {
     title: 'DDoS Protection',
-    description: 'Multi-layered DDoS mitigation protects against volumetric and application-layer attacks, ensuring our 99.99% uptime commitment.',
+    description: 'Multi-layered DDoS mitigation protects against volumetric and application-layer attacks.',
     variant: 'cyan',
     icon: (
       <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -93,8 +93,8 @@ const securityFeatures = [
     ),
   },
   {
-    title: 'Bug Bounty Program',
-    description: 'Our responsible disclosure program rewards security researchers who help us identify and fix vulnerabilities before they can be exploited.',
+    title: 'Responsible Disclosure',
+    description: 'Security researchers can report vulnerabilities to us directly, and we work with them to fix issues before they can be exploited.',
     variant: 'purple',
     icon: (
       <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -104,7 +104,7 @@ const securityFeatures = [
   },
   {
     title: 'Compliance Framework',
-    description: 'Built to support SOC 2, GDPR, ISO 27001, and CCPA requirements. We make compliance documentation available to enterprise customers on request.',
+    description: 'Designed with GDPR and CCPA privacy requirements in mind. Ask us for the security details your auditors or insurer need.',
     variant: 'cyan',
     icon: (
       <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -133,60 +133,13 @@ const privacyCommitments = [
   },
 ]
 
-const complianceItems = [
-  {
-    name: 'SOC 2 Type II',
-    status: 'In Progress',
-    statusColor: 'text-[var(--fs-warning)] bg-[var(--fs-warning-soft)] border border-transparent',
-    description: 'Expected certification Q2 2026',
-    icon: (
-      <svg className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-      </svg>
-    ),
-  },
-  {
-    name: 'GDPR',
-    status: 'Compliant',
-    statusColor: 'text-[var(--fs-success)] bg-[var(--fs-success-soft)] border border-transparent',
-    description: 'Full compliance with EU data regulations',
-    icon: (
-      <svg className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253M3.284 14.253A8.959 8.959 0 013 12c0-1.617.428-3.13 1.157-4.418" />
-      </svg>
-    ),
-  },
-  {
-    name: 'ISO 27001',
-    status: 'In Progress',
-    statusColor: 'text-[var(--fs-warning)] bg-[var(--fs-warning-soft)] border border-transparent',
-    description: 'Information security management certification',
-    icon: (
-      <svg className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605" />
-      </svg>
-    ),
-  },
-  {
-    name: 'CCPA',
-    status: 'Compliant',
-    statusColor: 'text-[var(--fs-success)] bg-[var(--fs-success-soft)] border border-transparent',
-    description: 'California Consumer Privacy Act compliance',
-    icon: (
-      <svg className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
-      </svg>
-    ),
-  },
-]
-
 export default function SecurityPage() {
   return (
     <MarketingPageShell>
       <MarketingPageHero
         eyebrow="Security"
         title={<>How We <MarketingSerifAccent>Protect</MarketingSerifAccent> Your Data</>}
-        lede="Industry-leading security practices, encryption, and compliance built into every layer of Flux Shield."
+        lede="Encryption, access controls and careful data handling built into every layer of Flux Shield."
       >
         <Link href="/contact" className="fs-btn fs-btn-primary fs-btn-lg no-underline">
           Talk to our security team
@@ -272,76 +225,24 @@ export default function SecurityPage() {
         </div>
       </div>
 
-      {/* Compliance Badges */}
-      <div className="py-16 sm:py-20 border-t border-[var(--fs-line)]">
-        <div className="section-container">
-          <div className="text-center mb-16">
-            <p className="fs-eyebrow mb-3">
-              COMPLIANCE
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-ink">
-              Meeting the Highest Standards
-            </h2>
-            <p className="mt-4 text-[var(--fs-txt)] max-w-2xl mx-auto">
-              Designed to meet and exceed global regulatory requirements and industry certifications.
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {complianceItems.map((item, index) => (
-              <div
-                key={index}
-                className="fs-card rounded-[14px] p-6 text-center"
-              >
-                <div className="h-14 w-14 rounded-xl bg-primary-500/10 border border-primary-500/30 flex items-center justify-center text-brand mx-auto mb-4">
-                  {item.icon}
-                </div>
-                <h3 className="text-lg font-bold text-ink mb-2">
-                  {item.name}
-                </h3>
-                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold mb-3 ${item.statusColor}`}>
-                  {item.status}
-                </span>
-                <p className="text-[var(--fs-txt)] text-sm">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Bug Bounty */}
+      {/* Responsible Disclosure */}
       <div className="py-16 sm:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="fs-card rounded-[14px] p-8 md:p-12">
             <div className="grid md:grid-cols-2 gap-10 items-center">
               <div>
                 <p className="fs-eyebrow mb-3">
-                  BUG BOUNTY
+                  RESPONSIBLE DISCLOSURE
                 </p>
                 <h2 className="text-3xl font-bold text-ink mb-4">
-                  We Reward Responsible Disclosure
+                  Report a Security Issue
                 </h2>
                 <p className="text-[var(--fs-txt)] mb-6 leading-relaxed">
-                  We partner with the security research community to continuously improve our defenses. Report a vulnerability and we'll work with you to fix it — and compensate you for your effort.
+                  Found a vulnerability? Tell us and we'll work with you to fix it quickly. Please give us reasonable time to fix it before sharing it publicly.
                 </p>
-                <div className="space-y-3">
-                  {[
-                    { label: 'Critical vulnerabilities', reward: 'Up to $10,000' },
-                    { label: 'High severity issues', reward: 'Up to $5,000' },
-                    { label: 'Medium severity issues', reward: 'Up to $1,000' },
-                    { label: 'Low severity / informational', reward: 'Up to $250' },
-                  ].map((tier, i) => (
-                    <div key={i} className="flex items-center justify-between text-sm">
-                      <span className="text-[var(--fs-txt)]">{tier.label}</span>
-                      <span className="text-ink font-semibold">{tier.reward}</span>
-                    </div>
-                  ))}
-                </div>
                 <div className="mt-8">
                   <Link
-                    href="/contact?subject=bug-bounty"
+                    href="/contact?subject=security"
                     className="fs-btn fs-btn-primary fs-btn-lg no-underline px-6 py-3 transition-all inline-flex items-center gap-2"
                   >
                     Submit a Report
@@ -357,11 +258,7 @@ export default function SecurityPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
                   </svg>
                 </div>
-                <div className="text-4xl font-bold text-ink mb-2">
-                  $10,000
-                </div>
-                <p className="text-[var(--fs-txt)] text-sm">maximum reward for critical vulnerabilities</p>
-                <div className="mt-6 pt-6 border-t border-line text-left space-y-2">
+                <div className="text-left space-y-2">
                   <p className="text-xs text-[var(--fs-txt)] font-semibold uppercase tracking-wider mb-3">In-scope targets</p>
                   {['api.shield.fluxlabs.net', 'app.shield.fluxlabs.net', 'DNS infrastructure', 'Authentication systems'].map((t, i) => (
                     <div key={i} className="flex items-center gap-2 text-sm text-[var(--fs-txt)]">

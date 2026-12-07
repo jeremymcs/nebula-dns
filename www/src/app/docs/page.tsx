@@ -78,7 +78,6 @@ export default function DocsPage() {
       links: [
         { title: 'How we protect your data', href: '/security' },
         { title: 'Blocking and allowing websites', href: '/blog/content-filtering' },
-        { title: 'Service status', href: '/status' },
       ],
     },
     {
@@ -103,7 +102,6 @@ export default function DocsPage() {
       ),
       links: [
         { title: 'Plans and pricing', href: '/pricing' },
-        { title: 'Service level agreement', href: '/sla' },
         { title: 'Privacy policy', href: '/privacy' },
       ],
     },

@@ -90,3 +90,8 @@ de7696ab0d96cc5cbcf0b31de8d8046fcc4a8787:docs/D-api-spec.md:private-key:696
 e7ebf2287ed2dcfeebd9ef040d405829fe944071:www/src/app/docs/api/page.tsx:curl-auth-header:318
 f997ad7bc7f89c9107142fc53ebea468a8bed2e3:infrastructure/README.md:curl-auth-user:444
 fb0de4b4462963583186f201704a76bc432d9f43:infrastructure/terraform/environments/production/terraform.tfvars.example:generic-api-key:6
+# 2026-12-07: placeholders on unmerged branch cursor/droplet-topology-rebuild-b179 (change-me, USER:PASSWORD, empty)
+fcdc1f84b1a9c5ed64eec41f392474d960221d1d:deploy/droplet/.env.example:clickhouse-password:55
+fcdc1f84b1a9c5ed64eec41f392474d960221d1d:deploy/droplet/.env.example:clickhouse-password:92
+226f1a9babe1bf4da971791f7be1a641b48fea88:deploy/droplet/.env.example:postgres-connection-string:19
+226f1a9babe1bf4da971791f7be1a641b48fea88:deploy/droplet/.env.example:clickhouse-password:78

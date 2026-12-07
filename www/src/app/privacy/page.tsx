@@ -130,12 +130,12 @@ export default function PrivacyPage() {
             </li>
             <li className="flex items-start gap-2 text-[var(--fs-txt)]">
               <span className="text-brand mt-0.5">•</span>
-              <span>24/7 security monitoring and incident response</span>
+              <span>Security monitoring and incident response</span>
             </li>
           </ul>
           <p className="text-[var(--fs-txt)]">
-            Your data is stored in secure data centers with redundancy and backup systems. We maintain
-            SOC 2 Type II compliance and adhere to industry best practices.
+            Your data is stored in secure data centers with redundancy and backup systems. We follow
+            industry best practices for protecting it.
           </p>
         </section>
 
