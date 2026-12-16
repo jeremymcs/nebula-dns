@@ -26,7 +26,8 @@ describe('page titles and descriptions', () => {
     const walk = (dir, base = '') =>
       fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
         if (!d.isDirectory()) return d.name === 'page.tsx' ? [base || '/'] : []
-        if (d.name.startsWith('[') || d.name === 'backend') return []
+        // coming-soon is the pre-launch page (lib/launch-mode.js), never in the sitemap.
+        if (d.name.startsWith('[') || d.name === 'backend' || d.name === 'coming-soon') return []
         return walk(path.join(dir, d.name), `${base}/${d.name}`)
       })
     for (const p of walk(APP)) assert.ok(PAGES[p], `${p} needs a title and description`)

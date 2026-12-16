@@ -22,6 +22,12 @@ import { ProductWordmark } from '@/components/ProductWordmark'
 import { ShieldMark } from '@/components/ShieldMark'
 import { ThemeToggle, themeInitScript } from '@/components/ThemeToggle'
 import { SUPPORT_EMAIL } from '@/lib/contact-emails'
+import launchMode from '../../lib/launch-mode.js'
+
+// Pre-launch switch (lib/launch-mode.js): hide from search engines, and in
+// production show only the coming soon page, without the site's nav and footer.
+const allowIndexing = launchMode.allowIndexing()
+const comingSoon = launchMode.showComingSoon()
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -55,6 +61,9 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: ['/og-image.png'],
   },
+  ...(allowIndexing
+    ? {}
+    : { robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } } }),
 }
 
 const navLinks = [
@@ -136,6 +145,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="h-full bg-canvas font-sans text-txt antialiased" suppressHydrationWarning>
+        {comingSoon ? (
+          children
+        ) : (
         <div className="flex min-h-screen flex-col">
           <div className="fx-band text-[13px] text-[var(--fx-navy-text)]">
             <div className="mx-auto flex h-10 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
@@ -295,6 +307,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </footer>
         </div>
+        )}
         <Analytics />
         <SpeedInsights />
       </body>

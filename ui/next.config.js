@@ -31,6 +31,10 @@ const nextConfig = {
   // Redirect legacy partner portal routes to new dashboard locations
   // The partner portal has been deprecated in favor of the unified tier system
   // MSP users now access client management through /dashboard/clients
+  // Keep every page out of search engines (robots.txt in src/app/robots.ts says the same).
+  async headers() {
+    return [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }] }]
+  },
   async redirects() {
     return [
       {
