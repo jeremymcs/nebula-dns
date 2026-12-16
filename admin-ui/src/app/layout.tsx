@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     template: `%s · ${PRODUCT_NAME} ${ADMIN_PORTAL_NAME}`,
   },
   description: `Internal admin portal for ${PRODUCT_NAME} platform management`,
+  robots: { index: false, follow: false },
   applicationName: `${PRODUCT_NAME} ${ADMIN_PORTAL_NAME}`,
   manifest: '/site.webmanifest',
   icons: {

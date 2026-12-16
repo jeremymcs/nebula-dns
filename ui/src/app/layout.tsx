@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     template: `%s · ${PRODUCT_NAME}`,
   },
   description: PRODUCT_META_DESCRIPTION,
+  robots: { index: false, follow: false },
   applicationName: PRODUCT_NAME,
   manifest: '/site.webmanifest',
   icons: {

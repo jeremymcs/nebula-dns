@@ -4,6 +4,8 @@
 
 api.nebuladns.io, api.shield.fluxlabs.net {
   encode gzip
+  # Not for search engines.
+  header X-Robots-Tag "noindex, nofollow"
   reverse_proxy api:3000 {
     # Replace any client-supplied XFF; upstream API trusts these from Docker/Caddy only.
     header_up X-Real-IP {remote_host}
@@ -13,6 +15,8 @@ api.nebuladns.io, api.shield.fluxlabs.net {
 
 # HTTP sinkhole for block-page DNS answers (see docs/modules/block-pages/DROPLET-DEPLOY.md)
 :80 {
+  # Not for search engines.
+  header X-Robots-Tag "noindex, nofollow"
   rewrite * /block-pages/public/serve
   reverse_proxy api:3000 {
     header_up X-Forwarded-Host {http.request.host}
@@ -21,6 +25,8 @@ api.nebuladns.io, api.shield.fluxlabs.net {
 }
 
 dns1.nebuladns.io, dns2.nebuladns.io, dns1.shield.fluxlabs.net, dns2.shield.fluxlabs.net {
+  # Not for search engines.
+  header X-Robots-Tag "noindex, nofollow"
   # Caddy issues one ACME certificate per hostname (not a single multi-SAN cert).
   # sync-caddy-certs.sh copies the primary cert to server.crt/key and additional hostnames
   # to sni-*.crt/key so dnsdist DoT on :853 can present the correct cert per SNI.
