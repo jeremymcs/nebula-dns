@@ -16,6 +16,7 @@ const {
   resolveAppOrigin,
 } = require('./lib/legacy-app-redirects.js')
 const { buildRetiredDocsRedirects } = require('./lib/page-seo.js')
+const { allowIndexing, NOINDEX_VALUE } = require('./lib/launch-mode.js')
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -25,6 +26,11 @@ const nextConfig = {
   },
   turbopack: {
     root: workspaceRoot,
+  },
+  // Pre-launch: tell search engines not to index anything (see lib/launch-mode.js).
+  async headers() {
+    if (allowIndexing()) return []
+    return [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: NOINDEX_VALUE }] }]
   },
   async redirects() {
     const appOrigin = resolveAppOrigin()

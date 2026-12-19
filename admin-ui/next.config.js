@@ -12,6 +12,10 @@ const nextConfig = {
   experimental: {
     externalDir: true,
   },
+  // Keep every page out of search engines (robots.txt in src/app/robots.ts says the same).
+  async headers() {
+    return [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }] }]
+  },
   webpack: (config) => {
     config.resolve.alias['@nebula/brand'] = brandModule
     return config
